@@ -28,14 +28,30 @@ def inject_styles():
         font-style: normal;
         font-display: swap;
       }
-      html, body, [class*="css"], .stApp, p, div, span, label, textarea, input, button {
+
+      /* 아이콘 폰트(_arrow_right) 깨짐 방지: 아이콘 전용 span은 제외하고 폰트 적용 */
+      html, body, .stApp, p, label, textarea, input, button, li {
         font-family: 'NanumSquareRound', -apple-system, BlinkMacSystemFont, sans-serif !important;
       }
+      [data-testid="stIconMaterial"], .material-symbols-rounded {
+        font-family: 'Material Symbols Rounded' !important;
+        display: none !important; /* 불필요한 화살표 아이콘 텍스트 숨김 */
+      }
+
       h1, h2, .rec-title, .rec-title * {
         font-family: 'Recipekorea', sans-serif !important;
         font-weight: normal !important;
         color: #332b26;
       }
+
+      /* 한눈에 들어오도록 최대 가로 폭 제한 및 가운데 정렬 */
+      .block-container {
+        max-width: 1020px !important;
+        padding-top: 2rem !important;
+        padding-bottom: 2.5rem !important;
+        margin: 0 auto !important;
+      }
+
       .stApp {
         background: linear-gradient(180deg, #dff1ff 0%, #f4faff 54%, #fffaf0 78%, #e7f6d5 100%);
         color: #332b26;
@@ -46,19 +62,19 @@ def inject_styles():
         margin-bottom: 12px;
       }
       .avatar-circle {
-        width: 92px; height: 92px; margin: 0 auto 8px; border-radius: 50%;
+        width: 86px; height: 86px; margin: 0 auto 8px; border-radius: 50%;
         overflow: hidden; background: #ffffff; border: 3px solid #ffffff;
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-        display: flex; align-items: center; justify-content: center; padding: 6px;
+        display: flex; align-items: center; justify-content: center; padding: 5px;
       }
       .res-circle {
-        width: 140px; height: 140px; margin: 0 auto 12px; border-radius: 50%;
+        width: 128px; height: 128px; margin: 0 auto 10px; border-radius: 50%;
         overflow: hidden; background: #ffffff; border: 4px solid #ffffff;
         box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
-        display: flex; align-items: center; justify-content: center; padding: 8px;
+        display: flex; align-items: center; justify-content: center; padding: 7px;
       }
       .badge-circle {
-        width: 60px; height: 60px; border-radius: 50%;
+        width: 58px; height: 58px; border-radius: 50%;
         overflow: hidden; background: #ffffff; border: 2.5px solid #ffffff;
         display: flex; align-items: center; justify-content: center; padding: 4px; flex-shrink: 0;
       }
@@ -67,7 +83,11 @@ def inject_styles():
       }
       .info-box {
         background: #ffffff; border: 2px dashed #e9d4c6; border-radius: 18px;
-        padding: 14px 16px; margin-bottom: 12px;
+        padding: 13px 16px; margin-bottom: 10px; font-size: 14.5px; line-height: 1.55;
+      }
+      .term-desc-box {
+        background: #fff9e6; border: 2px solid #f2d98a; border-radius: 14px;
+        padding: 10px 14px; margin-top: 8px; margin-bottom: 10px; font-size: 14px;
       }
       .sol-box {
         background: #f5faff; border: 2px solid #d1e5fa; border-radius: 18px;
@@ -77,24 +97,24 @@ def inject_styles():
         background: #fff8fb; border: 2px dashed #f5b8cb; border-radius: 18px;
         padding: 14px 16px;
       }
-      .u-line {
-        text-decoration: underline; text-underline-offset: 4px;
-        text-decoration-thickness: 1.5px; text-decoration-color: #7d6d63;
-      }
       .stButton > button {
-        border-radius: 16px !important; border: 2px solid #efe0d6 !important;
-        font-size: 16px !important; padding: 10px 14px !important;
+        border-radius: 14px !important; border: 2px solid #efe0d6 !important;
+        font-size: 14.5px !important; padding: 6px 10px !important;
       }
     </style>
     """, unsafe_allow_html=True)
 
 TERM_DATA = {
-    "stable": ("안정형 (애착 유형)", "상대와의 갈등을 두려워하지 않고 감정을 차분히 표현하며 대화로 해결하려는 유형입니다."),
-    "anxious": ("불안형 (애착 유형)", "상대가 멀어질까 봐 마음이 쉽게 불안해지며 애정과 안심을 자주 확인하고 싶어 하는 유형입니다."),
-    "avoidant": ("회피형 (애착 유형)", "감정적으로 부딪치는 것이 부담스러워 혼자만의 공간으로 거리를 두려 하는 유형입니다."),
-    "adult": ("어른 자아 (교류분석)", "감정에 휩쓸리지 않고 현재 상황을 객관적으로 살펴 차분하게 조율하는 마음 상태입니다."),
-    "parent": ("부모 자아 (교류분석)", "상대를 돌보고 보호하거나 옳고 그름의 기준을 세워 이끄는 마음 상태입니다."),
-    "child": ("어린이 자아 (교류분석)", "기쁨·서운함 등 솔직한 감정을 드러내거나 주변의 눈치를 보며 반응하는 마음 상태입니다."),
+    "안정형": "상대와의 갈등을 두려워하지 않고 감정을 차분히 표현하며 대화로 해결하려는 애착 유형입니다.",
+    "불안형": "상대가 멀어질까 봐 마음이 쉽게 불안해지며 애정과 안심을 자주 확인하고 싶어 하는 애착 유형입니다.",
+    "회피형": "감정적으로 부딪치는 것이 부담스러워 혼자만의 공간으로 거리를 두려 하는 애착 유형입니다.",
+    "어른 자아": "감정에 휩쓸리지 않고 현재 상황을 객관적으로 살펴 차분하게 조율하는 마음 상태입니다.",
+    "부모 자아": "상대를 돌보고 보호하거나 옳고 그름의 기준을 세워 이끄는 마음 상태입니다.",
+    "어린이 자아": "기쁨·서운함 등 솔직한 감정을 드러내거나 주변의 눈치를 보며 반응하는 마음 상태입니다.",
+    "애착 이론": "존 볼비가 제시한 이론으로, 가까운 사람과의 정서적 유대 경험이 대인관계 대처 패턴으로 이어진다고 설명합니다.",
+    "교류분석": "에릭 번이 제시한 이론으로, 대화할 때 작동하는 마음 상태를 부모·어른·어린이 자아로 나누어 분석합니다.",
+    "자기 인식": "자신의 감정, 생각, 행동 패턴을 있는 그대로 알아차리고 이해하는 힘입니다.",
+    "나-전달법": "상대를 비난하지 않고 '나'를 주어로 내 감정과 바람을 솔직하게 표현하는 대화법입니다.",
 }
 
 QUESTIONS = [
@@ -196,7 +216,8 @@ RESULTS = {
         "bg": "#e8f1fd", "border": "#9dc2f5",
         "type": "안정형 · 솔직하고 다정한 소통가",
         "reason": "어려운 상황에서도 긍정적으로 버티고, 친구의 감정을 살뜰히 살피며 말로 다정하게 소통하는 모습에서 안정적인 기질이 드러나요.",
-        "theory": "이 이론들을 적용하면, 하치와레는 안정 애착과 상황을 조율하는 어른 자아·돌보는 부모 자아가 고르게 발달한 유형이에요.",
+        "theory": "이 이론들을 적용하면, 하치와레는 안정형 애착을 바탕으로 갈등을 피하지 않고 대화로 풀어가려는 태도를 보입니다. 교류분석 관점에서도 상황을 객관적으로 조율하는 어른 자아와 상대를 따뜻하게 챙기는 부모 자아가 고르게 발달한 유형이에요. 그래서 다툰 뒤에도 감정싸움보다 서로의 마음을 이해하는 건강한 화해를 이끌어 내기 좋습니다.",
+        "terms": ["안정형", "어른 자아", "부모 자아"],
         "tip": "타인을 배려하는 마음이 큰 만큼, 스스로 지칠 때는 “오늘은 조금 힘들어”라고 솔직하게 기대 보세요.",
         "solutions": {
             "화났을 때": ("상대 입장도 잘 알지만, 꾹 참기보다 숨을 세 번 고르고 “내가 화가 난 이유”를 한 문장으로 정리해 보세요.", "“아까 그 일 때문에 내가 마음이 좀 상하고 화가 났어. 서로 오해 쌓이기 전에 내 얘기도 잠깐만 들어 줄 수 있어?”"),
@@ -210,7 +231,8 @@ RESULTS = {
         "bg": "#ffeff4", "border": "#f9b5ca",
         "type": "불안형 · 마음이 여린 배려가",
         "reason": "작은 일에도 긴장하고 눈물을 보이면서도 소중한 친구를 지키려 용기를 내는 모습에서 민감하고 정이 깊은 기질이 나타나요.",
-        "theory": "이 이론들을 적용하면, 치이카와는 불안 애착과 주변 눈치를 보며 맞추려는 순응하는 어린이 자아의 비중이 높은 편이에요.",
+        "theory": "이 이론들을 적용하면, 치이카와는 상대의 작은 변화에도 쉽게 걱정하는 불안형 애착의 특징이 잘 드러납니다. 교류분석에서 보면 주변 눈치를 보며 상대에게 맞추려는 어린이 자아가 크게 작동하는 편이에요. 따라서 관계에서 편안함을 느끼려면 상대의 마음을 단정 짓기보다 나-전달법으로 내 불안을 작게 표현해 보는 연습이 도움이 됩니다.",
+        "terms": ["불안형", "어린이 자아", "나-전달법"],
         "tip": "상대의 침묵을 거절로 단정 짓지 말고, “상대가 지금 피곤하거나 바쁠 수 있어”라고 한 번 더 여유 있게 생각해 보세요.",
         "solutions": {
             "화났을 때": ("화난 마음을 숨기고 혼자 앓으면 더 불안해져요. “내 탓인가?”는 내려놓고 내 감정을 작게라도 표현해 보세요.", "“이런 말 하면 불편할까 봐 망설였는데, 아까는 솔직히 조금 화가 났어. 잘 지내고 싶어서 용기 내서 말해 봐.”"),
@@ -224,7 +246,8 @@ RESULTS = {
         "bg": "#fff9db", "border": "#f7dc7a",
         "type": "회피형 · 자유로운 마이웨이",
         "reason": "남의 시선에 크게 얽매이지 않고 자기만의 리듬대로 움직이며, 감정적 얽힘보다 유쾌하고 즉흥적인 태도를 유지하는 독립적 기질이에요.",
-        "theory": "이 이론들을 적용하면, 우사기는 갈등을 부담스러워해 거리를 두는 회피 애착과 자유로운 어린이 자아가 강하게 드러나는 유형이에요.",
+        "theory": "이 이론들을 적용하면, 우사기는 감정적으로 무겁게 부딪치는 것을 부담스러워해 거리를 두는 회피형 애착과 닮아 있어요. 교류분석에서는 눈치 보지 않고 자기 리듬대로 행동하는 자유로운 어린이 자아가 강하게 드러나는 유형입니다. 혼자 시간을 갖는 건 좋지만, 말없이 멀어지기보다 짧게라도 돌아올 시점을 알려 주면 오해가 훨씬 줄어듭니다.",
+        "terms": ["회피형", "어린이 자아"],
         "tip": "혼자 정리할 시간이 필요할 땐 말없이 멀어지기보다 “잠깐 머리 식히고 다시 얘기하자”라고 한마디만 남겨 보세요.",
         "solutions": {
             "화났을 때": ("자리를 바로 피하기 전에 “감정을 식힐 시간이 필요하다”는 짧은 안내만 남겨 주면 상대도 덜 불안해해요.", "“지금 바로 얘기하면 감정이 앞설 것 같아. 나 잠깐만 혼자 정리하고 10분 뒤에 다시 이야기하자.”"),
@@ -238,7 +261,8 @@ RESULTS = {
         "bg": "#eef9e4", "border": "#b4df8c",
         "type": "독립형 · 차분하고 여유로운 현실가",
         "reason": "묵묵히 자신만의 즐거움을 챙기면서 주변에 과한 간섭 없이 담백하게 배려하는 모습에서 자기 조절력이 뛰어난 독립적 기질이 보여요.",
-        "theory": "이 이론들을 적용하면, 쿠리만쥬는 안정·독립 성향과 현실을 차분하게 다루는 어른 자아가 특히 탄탄한 유형이에요.",
+        "theory": "이 이론들을 적용하면, 쿠리만쥬는 감정적 동요가 적은 안정형 기반의 독립적 태도와 현실을 차분하게 다루는 어른 자아가 매우 탄탄합니다. 동시에 맛있는 것을 즐기며 스스로 기분을 환기할 줄 아는 건강한 어린이 자아도 함께 갖추고 있어요. 혼자서도 잘 이겨내지만 가끔은 가까운 사람에게 속마음을 한 줄만 나눠 주면 관계가 더 깊어집니다.",
+        "terms": ["안정형", "어른 자아", "어린이 자아"],
         "tip": "혼자서도 잘 이겨내는 점이 큰 장점이지만, 가끔은 가까운 사람에게 속마음을 나누면 관계가 더 깊어져요.",
         "solutions": {
             "화났을 때": ("혼자 삭이고 넘겨 버리면 거리가 멀어질 수 있어요. 가라앉았을 때 담백하게 사실과 마음을 전해 보세요.", "“조금 정리하고 말하려 했는데, 아까 상황에서는 나도 솔직히 화가 났어. 앞으로는 서로 이렇게 조율하면 좋겠어.”"),
@@ -252,7 +276,8 @@ RESULTS = {
         "bg": "#eaf8ff", "border": "#9fd8f5",
         "type": "애정확인형 · 관심과 인정이 필요한 유형",
         "reason": "주변에 칭찬과 관심을 적극적으로 요구하는 모습에서, 타인의 반응을 통해 자신의 존재와 애정을 확인받고 싶어 하는 기질이 드러나요.",
-        "theory": "이 이론들을 적용하면, 모몽가는 관심으로 안도감을 얻는 불안 애착의 한 측면과 욕구를 솔직히 드러내는 어린이 자아가 활발해요.",
+        "theory": "이 이론들을 적용하면, 모몽가는 타인의 관심과 반응으로 안도감을 얻으려는 불안형 애착의 한 측면이 두드러집니다. 교류분석 관점에서는 원하는 것을 솔직하게 드러내고 인정받고 싶어 하는 어린이 자아가 매우 활발해요. 서운할 때 뾰로통해지기보다 나-전달법으로 원하는 애정 표현을 구체적으로 말해 보면 마음이 훨씬 빨리 놓입니다.",
+        "terms": ["불안형", "어린이 자아", "나-전달법"],
         "tip": "관심을 받고 싶은 마음은 자연스러운 감정이에요. 서운할 때 뾰로통해지기보다 원하는 바를 담백하게 말해 보세요.",
         "solutions": {
             "화났을 때": ("뾰로통하게 쏘아붙이기 전에 “관심을 받고 싶어서 더 화가 났다”는 진짜 마음을 꺼내 보세요.", "“아까 좀 화났던 건 사실 내가 너한테 더 관심받고 싶어서 그랬나 봐. 나 좀 더 신경 써 주면 금방 풀릴 것 같아.”"),
@@ -266,7 +291,8 @@ RESULTS = {
         "bg": "#fdedde", "border": "#efc49f",
         "type": "보호자형 · 듬직하고 책임감 있는 리더",
         "reason": "위험한 상황에서 앞장서고 후배들을 챙기는 모습에서 소중한 사람을 보호하고 책임을 다하려는 든든한 기질이 잘 나타나요.",
-        "theory": "이 이론들을 적용하면, 랏코는 안정 애착과 상대를 돌보는 양육적 부모 자아·어른 자아가 균형을 이루는 유형이에요.",
+        "theory": "이 이론들을 적용하면, 랏코는 관계에 대한 신뢰가 단단한 안정형 애착을 기반으로 주변을 이끄는 유형입니다. 교류분석에서는 상대를 돌보고 보호하려는 부모 자아와 현실적인 해결책을 찾는 어른 자아가 균형 있게 자리 잡고 있어요. 다만 항상 든든한 역할만 맡다 지칠 수 있으니, 가끔은 책임을 내려놓고 자신의 감정도 먼저 돌봐 주는 연습이 필요합니다.",
+        "terms": ["안정형", "부모 자아", "어른 자아"],
         "tip": "항상 든든한 역할을 맡느라 애쓰고 있어요. 가끔은 책임을 잠시 내려놓고 돌봄받아도 괜찮아요.",
         "solutions": {
             "화났을 때": ("문제 해결부터 서두르기 전에, 나 역시 감정을 느끼는 사람이라는 걸 먼저 인정하고 꺼내 보세요.", "“항상 잘 풀려고 노력하는데, 아까 일은 솔직히 나도 화가 났어. 해결책 찾기 전에 내 기분도 잠깐만 알아 줘.”"),
