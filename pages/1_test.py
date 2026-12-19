@@ -16,12 +16,21 @@ def highlight_terms(text: str, terms: list[str]) -> str:
         )
     return highlighted
 
+# 쿠리만쥬처럼 여백이 큰 이미지만 살짝 확대해 다른 친구들과 크기 맞추기
+def get_img_style(char_key: str) -> str:
+    if char_key == "kurimanju":
+        return "width:100%; height:100%; object-fit:contain; transform:scale(1.38);"
+    return "width:100%; height:100%; object-fit:contain;"
+
 stage = st.session_state.quiz_stage
 
 if stage == "start":
-    col_l, col_r = st.columns([1, 1.2], gap="large")
+    col_l, col_r = st.columns([1.15, 1.2], gap="large")
     with col_l:
-        st.markdown("<div class='rec-title' style='font-size:32px; margin-bottom:10px; line-height:1.3;'>내 마음은 내가 제일 잘 알아!</div>", unsafe_allow_html=True)
+        st.markdown(
+            "<div class='rec-title' style='font-size:25px; margin-bottom:10px; line-height:1.3; white-space:nowrap;'>내 마음은 내가 제일 잘 알아!</div>",
+            unsafe_allow_html=True,
+        )
         st.write("연인이나 부모님과 다툴 때 나타나는 나의 반응을 살펴보고, 나와 닮은 기질의 친구와 딱 맞는 대화법을 찾아보세요.")
         nick = st.text_input("먼저 닉네임을 입력해 주세요", value=st.session_state.nickname, placeholder="예: 유진", max_chars=12)
         if st.button("테스트 시작하기 (10문항)", type="primary", use_container_width=True):
@@ -43,11 +52,12 @@ if stage == "start":
             for c, k in zip(cols, row_keys):
                 ch = RESULTS[k]
                 src = get_img_src(ch["img"])
+                img_style = get_img_style(k)
                 with c:
                     card_html = (
                         f'<div class="char-card" style="background:{ch["bg"]}; border-color:{ch["border"]};">'
-                        f'<div class="avatar-circle"><img src="{src}" alt="{ch["name"]}"/></div>'
-                        f'<div style="font-size:16px;">{ch["name"]}</div>'
+                        f'<div class="avatar-circle"><img src="{src}" alt="{ch["name"]}" style="{img_style}"/></div>'
+                        f'<div class="rec-title" style="font-size:16px; margin-bottom:2px;">{ch["name"]}</div>'
                         f'<div style="font-size:13.5px; color:#5c5049;">{ch["short_type"]}</div>'
                         f'</div>'
                     )
@@ -65,12 +75,13 @@ elif stage == "quiz":
             ck = char_keys[i % len(char_keys)]
             c_info = RESULTS[ck]
             c_src = get_img_src(c_info["img"])
+            c_style = get_img_style(ck)
             dots_html += (
                 f'<div style="width:32px; height:32px; border-radius:50%; background:#ffffff; '
                 f'border:2px solid {c_info["border"]}; overflow:hidden; display:flex; '
                 f'align-items:center; justify-content:center; padding:2px; '
                 f'box-shadow:0 2px 5px rgba(0,0,0,0.06);">'
-                f'<img src="{c_src}" style="width:100%; height:100%; object-fit:contain;"/>'
+                f'<img src="{c_src}" style="{c_style}"/>'
                 f'</div>'
             )
         else:
@@ -111,13 +122,14 @@ elif stage == "result":
     winner_key = st.session_state.winner
     ch = RESULTS[winner_key]
     src = get_img_src(ch["img"])
+    res_style = get_img_style(winner_key)
 
     col_l, col_r = st.columns([1, 1.8], gap="medium")
     with col_l:
         result_card_html = (
             f'<div style="background:{ch["bg"]}; border:2.5px solid {ch["border"]}; '
             f'border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">'
-            f'<div class="res-circle"><img src="{src}" alt="{ch["name"]}"/></div>'
+            f'<div class="res-circle"><img src="{src}" alt="{ch["name"]}" style="{res_style}"/></div>'
             f'<div class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px; '
             f'text-align:center; width:100%; padding:0;">'
             f'{st.session_state.nickname}님의 성격유형은<br/>\'{ch["short_type"]}\'({ch["name"]})입니다!'
@@ -166,13 +178,15 @@ elif stage == "result":
                 st.session_state.selected_other = None if st.session_state.selected_other == k else k
 
     if st.session_state.selected_other and st.session_state.selected_other != winner_key:
-        oc = RESULTS[st.session_state.selected_other]
+        oc_key = st.session_state.selected_other
+        oc = RESULTS[oc_key]
         osrc = get_img_src(oc["img"])
+        o_style = get_img_style(oc_key)
         o_theory = highlight_terms(oc["theory"], oc["terms"])
         other_box_html = (
             f'<div style="background:{oc["bg"]}; border:2.5px solid {oc["border"]}; border-radius:20px; '
             f'padding:16px 18px; margin-top:10px; display:flex; align-items:center; gap:16px;">'
-            f'<div class="badge-circle" style="width:70px; height:70px;"><img src="{osrc}" alt="{oc["name"]}"/></div>'
+            f'<div class="badge-circle" style="width:70px; height:70px;"><img src="{osrc}" alt="{oc["name"]}" style="{o_style}"/></div>'
             f'<div>'
             f'<div style="font-size:16.5px; font-weight:bold; margin-bottom:4px;">{oc["name"]} · {oc["type"]}</div>'
             f'<div style="font-size:14px; margin-bottom:4px;">{oc["reason"]}</div>'
