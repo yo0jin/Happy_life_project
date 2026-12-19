@@ -66,35 +66,20 @@ if stage == "start":
 elif stage == "quiz":
     idx = st.session_state.q_idx
     q = QUESTIONS[idx]
-    char_keys = list(RESULTS.keys())
 
-    # 10개 진행 동그라미 (들여쓰기·줄바꿈 없이 한 줄 HTML로 생성)
-    dots_html = ""
+    # 10개 진행 별: 지나간/현재 문항은 노란색 별, 남은 문항은 빈 별 (들여쓰기 없는 한 줄 HTML)
+    stars_html = ""
     for i in range(len(QUESTIONS)):
         if i <= idx:
-            ck = char_keys[i % len(char_keys)]
-            c_info = RESULTS[ck]
-            c_src = get_img_src(c_info["img"])
-            c_style = get_img_style(ck)
-            dots_html += (
-                f'<div style="width:32px; height:32px; border-radius:50%; background:#ffffff; '
-                f'border:2px solid {c_info["border"]}; overflow:hidden; display:flex; '
-                f'align-items:center; justify-content:center; padding:2px; '
-                f'box-shadow:0 2px 5px rgba(0,0,0,0.06);">'
-                f'<img src="{c_src}" style="{c_style}"/>'
-                f'</div>'
-            )
+            stars_html += '<span style="font-size:26px; line-height:1; color:#ffd43b; text-shadow:0 1px 2px rgba(200,150,0,0.25);">★</span>'
         else:
-            dots_html += (
-                '<div style="width:32px; height:32px; border-radius:50%; '
-                'background:#fff0f5; border:2px dashed #f0c2d2;"></div>'
-            )
+            stars_html += '<span style="font-size:26px; line-height:1; color:#e6d5dc;">☆</span>'
 
     bar_html = (
         f'<div style="background:#fff7fa; border:2px solid #fde1ea; border-radius:20px; '
         f'padding:12px 18px; display:flex; justify-content:space-between; align-items:center; '
         f'flex-wrap:wrap; gap:10px; margin-bottom:22px;">'
-        f'<div style="display:flex; align-items:center; gap:6px;">{dots_html}</div>'
+        f'<div style="display:flex; align-items:center; gap:6px;">{stars_html}</div>'
         f'<div style="font-size:14.5px; color:#5c5049;">'
         f'<span style="background:#fff0f5; color:#c75c7e; padding:3px 12px; border-radius:999px; '
         f'border:1px solid #f7cddc; margin-right:8px;">{q["category"]}</span>'
