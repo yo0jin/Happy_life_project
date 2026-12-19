@@ -6,6 +6,16 @@ if "selected_term" not in st.session_state:
 if "selected_other" not in st.session_state:
     st.session_state.selected_other = None
 
+# 핵심 용어를 본문 안에서 형광펜+굵게 강조해 주는 함수
+def highlight_terms(text: str, terms: list[str]) -> str:
+    highlighted = text
+    for t in terms:
+        highlighted = highlighted.replace(
+            t,
+            f"<span style='background:#fff3b8; border:1px solid #f2d98a; border-radius:6px; padding:1px 6px; font-weight:bold; color:#332b26;'>{t}</span>"
+        )
+    return highlighted
+
 stage = st.session_state.quiz_stage
 
 if stage == "start":
@@ -45,11 +55,28 @@ if stage == "start":
 elif stage == "quiz":
     idx = st.session_state.q_idx
     q = QUESTIONS[idx]
-    hearts = "♥ " * (idx + 1) + "♡ " * (len(QUESTIONS) - idx - 1)
+    char_keys = list(RESULTS.keys())
+
+    # 10개 진행 동그라미: 지나간/현재 문항은 캐릭터 얼굴로, 남은 문항은 빈 동그라미로 표시
+    dots_html = ""
+    for i in range(len(QUESTIONS)):
+        if i <= idx:
+            ck = char_keys[i % len(char_keys)]
+            c_info = RESULTS[ck]
+            c_src = get_img_src(c_info["img"])
+            dots_html += f"""
+            <div style="width:32px; height:32px; border-radius:50%; background:#ffffff; border:2px solid {c_info['border']}; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:2px; box-shadow:0 2px 5px rgba(0,0,0,0.06);">
+              <img src="{c_src}" style="width:100%; height:100%; object-fit:contain;"/>
+            </div>
+            """
+        else:
+            dots_html += """
+            <div style="width:32px; height:32px; border-radius:50%; background:#fff0f5; border:2px dashed #f0c2d2;"></div>
+            """
 
     st.markdown(f"""
-    <div style="background:#fff7fa; border:2px solid #fde1ea; border-radius:20px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;">
-      <div style="font-size:19px; color:#ff7fa4;">{hearts}</div>
+    <div style="background:#fff7fa; border:2px solid #fde1ea; border-radius:20px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px;">
+      <div style="display:flex; align-items:center; gap:6px;">{dots_html}</div>
       <div style="font-size:14.5px; color:#5c5049;">
         <span style="background:#fff0f5; color:#c75c7e; padding:3px 12px; border-radius:999px; border:1px solid #f7cddc; margin-right:8px;">{q['category']}</span>
         {idx + 1} / {len(QUESTIONS)}
@@ -82,7 +109,9 @@ elif stage == "result":
         st.markdown(f"""
         <div style="background:{ch['bg']}; border:2.5px solid {ch['border']}; border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">
           <div class="res-circle"><img src="{src}" alt="{ch['name']}"/></div>
-          <h2 class="rec-title" style="font-size:19px; margin-bottom:5px;">{st.session_state.nickname}님의 성격유형은 '{ch['short_type']}'({ch['name']})입니다!</h2>
+          <h2 class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px;">
+            {st.session_state.nickname}님의 성격유형은<br/>'{ch['short_type']}'({ch['name']})입니다!
+          </h2>
           <div style="font-size:14.5px; color:#5c4b42;">{ch['type']}</div>
         </div>
         """, unsafe_allow_html=True)
@@ -99,10 +128,11 @@ elif stage == "result":
         with c2:
             st.markdown(f"""<div class="info-box"><strong>나를 위한 토닥임 한 마디</strong><p style="margin-top:5px;">{ch['tip']}</p></div>""", unsafe_allow_html=True)
 
+        highlighted_theory = highlight_terms(ch["theory"], ch["terms"])
         st.markdown(f"""
         <div class="info-box">
           <strong>심리 이론으로 이해하기</strong>
-          <p style="margin-top:6px;">{ch['theory']}</p>
+          <p style="margin-top:6px;">{highlighted_theory}</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -136,13 +166,14 @@ elif stage == "result":
     if st.session_state.selected_other and st.session_state.selected_other != winner_key:
         oc = RESULTS[st.session_state.selected_other]
         osrc = get_img_src(oc["img"])
+        o_theory = highlight_terms(oc["theory"], oc["terms"])
         st.markdown(f"""
         <div style="background:{oc['bg']}; border:2.5px solid {oc['border']}; border-radius:20px; padding:16px 18px; margin-top:10px; display:flex; align-items:center; gap:16px;">
           <div class="badge-circle" style="width:70px; height:70px;"><img src="{osrc}" alt="{oc['name']}"/></div>
           <div>
             <div style="font-size:16.5px; font-weight:bold; margin-bottom:4px;">{oc['name']} · {oc['type']}</div>
             <div style="font-size:14px; margin-bottom:4px;">{oc['reason']}</div>
-            <div style="font-size:13.5px; color:#524740;">{oc['theory']}</div>
+            <div style="font-size:13.5px; color:#524740;">{o_theory}</div>
           </div>
         </div>
         """, unsafe_allow_html=True)
