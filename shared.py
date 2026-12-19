@@ -47,9 +47,18 @@ def inject_styles():
       /* 한눈에 들어오도록 최대 가로 폭 제한 및 가운데 정렬 */
       .block-container {
         max-width: 1020px !important;
-        padding-top: 2rem !important;
-        padding-bottom: 2.5rem !important;
+        min-height: 82vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        padding-top: 4.5rem !important;
+        padding-bottom: 3rem !important;
         margin: 0 auto !important;
+      }
+
+      /* 시작 화면 왼쪽(제목+입력창)과 오른쪽(캐릭터 6명) 높이 맞추기 */
+      [data-testid="stHorizontalBlock"] {
+        align-items: center !important;
       }
 
       .stApp {
