@@ -36,5 +36,5 @@ pages = [
     st.Page("pages/3_about.py", title="과제 설명 보기", icon="📖"),
 ]
 
-pg = st.navigation(pages, position="top")
+pg = st.navigation(pages, position="sidebar")
 pg.run()
