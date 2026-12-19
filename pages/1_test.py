@@ -1,3 +1,4 @@
+
 import streamlit as st
 from shared import QUESTIONS, RESULTS, TERM_DATA, get_img_src
 
@@ -21,7 +22,7 @@ stage = st.session_state.quiz_stage
 if stage == "start":
     col_l, col_r = st.columns([1, 1.2], gap="large")
     with col_l:
-        st.markdown("<h1 class='rec-title' style='font-size:32px; margin-bottom:10px;'>내 마음은 내가 제일 잘 알아!</h1>", unsafe_allow_html=True)
+        st.markdown("<div class='rec-title' style='font-size:32px; margin-bottom:10px; line-height:1.3;'>내 마음은 내가 제일 잘 알아!</div>", unsafe_allow_html=True)
         st.write("연인이나 부모님과 다툴 때 나타나는 나의 반응을 살펴보고, 나와 닮은 기질의 친구와 딱 맞는 대화법을 찾아보세요.")
         nick = st.text_input("먼저 닉네임을 입력해 주세요", value=st.session_state.nickname, placeholder="예: 유진", max_chars=12)
         if st.button("테스트 시작하기 (10문항)", type="primary", use_container_width=True):
@@ -73,18 +74,18 @@ elif stage == "quiz":
             dots_html += """
             <div style="width:32px; height:32px; border-radius:50%; background:#fff0f5; border:2px dashed #f0c2d2;"></div>
             """
-            
-st.markdown(f"""
-        <div style="background:{ch['bg']}; border:2.5px solid {ch['border']}; border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">
-          <div class="res-circle"><img src="{src}" alt="{ch['name']}"/></div>
-          <div class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px; text-align:center; width:100%; padding:0;">
-            {st.session_state.nickname}님의 성격유형은<br/>'{ch['short_type']}'({ch['name']})입니다!
-          </div>
-          <div style="font-size:14.5px; color:#5c4b42; text-align:center;">{ch['type']}</div>
-        </div>
-        """, unsafe_allow_html=True)
 
-    st.markdown(f"<h2 class='rec-title' style='text-align:center; font-size:23px; margin-bottom:22px;'>{q['text']}</h2>", unsafe_allow_html=True)
+    st.markdown(f"""
+    <div style="background:#fff7fa; border:2px solid #fde1ea; border-radius:20px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px;">
+      <div style="display:flex; align-items:center; gap:6px;">{dots_html}</div>
+      <div style="font-size:14.5px; color:#5c5049;">
+        <span style="background:#fff0f5; color:#c75c7e; padding:3px 12px; border-radius:999px; border:1px solid #f7cddc; margin-right:8px;">{q['category']}</span>
+        {idx + 1} / {len(QUESTIONS)}
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown(f"<div class='rec-title' style='text-align:center; font-size:23px; margin-bottom:22px; width:100%;'>{q['text']}</div>", unsafe_allow_html=True)
 
     opts = st.columns(3, gap="medium")
     for c, (opt_text, opt_scores) in zip(opts, q["options"]):
@@ -109,10 +110,10 @@ elif stage == "result":
         st.markdown(f"""
         <div style="background:{ch['bg']}; border:2.5px solid {ch['border']}; border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">
           <div class="res-circle"><img src="{src}" alt="{ch['name']}"/></div>
-          <h2 class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px;">
+          <div class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px; text-align:center; width:100%; padding:0;">
             {st.session_state.nickname}님의 성격유형은<br/>'{ch['short_type']}'({ch['name']})입니다!
-          </h2>
-          <div style="font-size:14.5px; color:#5c4b42;">{ch['type']}</div>
+          </div>
+          <div style="font-size:14.5px; color:#5c4b42; text-align:center;">{ch['type']}</div>
         </div>
         """, unsafe_allow_html=True)
         if st.button("감정 메모 · 대화 도우미 가기 →", type="primary", use_container_width=True):
