@@ -105,18 +105,17 @@ elif stage == "quiz":
 
     st.markdown(f"<div class='rec-title' style='text-align:center; font-size:23px; margin-bottom:22px; width:100%;'>{q['text']}</div>", unsafe_allow_html=True)
 
-    opts = st.columns(3, gap="medium")
-    for c, (opt_text, opt_scores) in zip(opts, q["options"]):
-        with c:
-            if st.button(opt_text, key=f"q{idx}_{opt_text[:6]}", use_container_width=True):
-                for char_k, pts in opt_scores.items():
-                    st.session_state.scores[char_k] += pts
-                if idx + 1 < len(QUESTIONS):
-                    st.session_state.q_idx += 1
-                else:
-                    st.session_state.winner = max(st.session_state.scores, key=st.session_state.scores.get)
-                    st.session_state.quiz_stage = "result"
-                st.rerun()
+    # 선택지를 1, 2, 3 세로 배열로 배치 (글씨 잘림 없이 전체 표시)
+    for opt_i, (opt_text, opt_scores) in enumerate(q["options"], start=1):
+        if st.button(f"{opt_i}. {opt_text}", key=f"q{idx}_{opt_i}", use_container_width=True):
+            for char_k, pts in opt_scores.items():
+                st.session_state.scores[char_k] += pts
+            if idx + 1 < len(QUESTIONS):
+                st.session_state.q_idx += 1
+            else:
+                st.session_state.winner = max(st.session_state.scores, key=st.session_state.scores.get)
+                st.session_state.quiz_stage = "result"
+            st.rerun()
 
 elif stage == "result":
     winner_key = st.session_state.winner
