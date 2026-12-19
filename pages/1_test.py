@@ -73,16 +73,16 @@ elif stage == "quiz":
             dots_html += """
             <div style="width:32px; height:32px; border-radius:50%; background:#fff0f5; border:2px dashed #f0c2d2;"></div>
             """
-
-    st.markdown(f"""
-    <div style="background:#fff7fa; border:2px solid #fde1ea; border-radius:20px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px;">
-      <div style="display:flex; align-items:center; gap:6px;">{dots_html}</div>
-      <div style="font-size:14.5px; color:#5c5049;">
-        <span style="background:#fff0f5; color:#c75c7e; padding:3px 12px; border-radius:999px; border:1px solid #f7cddc; margin-right:8px;">{q['category']}</span>
-        {idx + 1} / {len(QUESTIONS)}
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
+            
+st.markdown(f"""
+        <div style="background:{ch['bg']}; border:2.5px solid {ch['border']}; border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">
+          <div class="res-circle"><img src="{src}" alt="{ch['name']}"/></div>
+          <div class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px; text-align:center; width:100%; padding:0;">
+            {st.session_state.nickname}님의 성격유형은<br/>'{ch['short_type']}'({ch['name']})입니다!
+          </div>
+          <div style="font-size:14.5px; color:#5c4b42; text-align:center;">{ch['type']}</div>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.markdown(f"<h2 class='rec-title' style='text-align:center; font-size:23px; margin-bottom:22px;'>{q['text']}</h2>", unsafe_allow_html=True)
 
