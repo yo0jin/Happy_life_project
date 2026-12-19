@@ -4,6 +4,7 @@ import streamlit as st
 
 BASE_DIR = Path(__file__).parent
 
+@st.cache_data
 def get_img_src(filename: str) -> str:
     img_path = BASE_DIR / filename
     if img_path.exists():
@@ -29,13 +30,13 @@ def inject_styles():
         font-display: swap;
       }
 
-      /* 아이콘 폰트(_arrow_right) 깨짐 방지: 아이콘 전용 span은 제외하고 폰트 적용 */
+      /* 아이콘 폰트(_arrow_right) 깨짐 방지 */
       html, body, .stApp, p, label, textarea, input, button, li {
         font-family: 'NanumSquareRound', -apple-system, BlinkMacSystemFont, sans-serif !important;
       }
       [data-testid="stIconMaterial"], .material-symbols-rounded {
         font-family: 'Material Symbols Rounded' !important;
-        display: none !important; /* 불필요한 화살표 아이콘 텍스트 숨김 */
+        display: none !important;
       }
 
       h1, h2, .rec-title, .rec-title * {
@@ -44,7 +45,7 @@ def inject_styles():
         color: #332b26;
       }
 
-     /* 전체 화면을 표시하신 빨간 영역(정중앙)까지 내리기 */
+      /* 전체 화면 중앙 정렬 및 상단 여백 조정 */
       .block-container {
         max-width: 1020px !important;
         padding-top: 16vh !important;
@@ -52,12 +53,7 @@ def inject_styles():
         margin: 0 auto !important;
       }
 
-      /* 시작 화면 왼쪽(제목+입력창)과 오른쪽(캐릭터 6명) 세로 중앙 정렬 */
-      [data-testid="stHorizontalBlock"] {
-        align-items: center !important;
-      }
-
-      /* 시작 화면 왼쪽(제목+입력창)과 오른쪽(캐릭터 6명) 높이 맞추기 */
+      /* 시작 화면 왼쪽과 오른쪽 세로 중앙 정렬 */
       [data-testid="stHorizontalBlock"] {
         align-items: center !important;
       }
