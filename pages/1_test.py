@@ -1,4 +1,3 @@
-
 import streamlit as st
 from shared import QUESTIONS, RESULTS, TERM_DATA, get_img_src
 
@@ -45,45 +44,53 @@ if stage == "start":
                 ch = RESULTS[k]
                 src = get_img_src(ch["img"])
                 with c:
-                    st.markdown(f"""
-                    <div class="char-card" style="background:{ch['bg']}; border-color:{ch['border']};">
-                      <div class="avatar-circle"><img src="{src}" alt="{ch['name']}"/></div>
-                      <div style="font-size:16px;">{ch['name']}</div>
-                      <div style="font-size:13.5px; color:#5c5049;">{ch['short_type']}</div>
-                    </div>
-                    """, unsafe_allow_html=True)
+                    card_html = (
+                        f'<div class="char-card" style="background:{ch["bg"]}; border-color:{ch["border"]};">'
+                        f'<div class="avatar-circle"><img src="{src}" alt="{ch["name"]}"/></div>'
+                        f'<div style="font-size:16px;">{ch["name"]}</div>'
+                        f'<div style="font-size:13.5px; color:#5c5049;">{ch["short_type"]}</div>'
+                        f'</div>'
+                    )
+                    st.markdown(card_html, unsafe_allow_html=True)
 
 elif stage == "quiz":
     idx = st.session_state.q_idx
     q = QUESTIONS[idx]
     char_keys = list(RESULTS.keys())
 
-    # 10개 진행 동그라미: 지나간/현재 문항은 캐릭터 얼굴로, 남은 문항은 빈 동그라미로 표시
+    # 10개 진행 동그라미 (들여쓰기·줄바꿈 없이 한 줄 HTML로 생성)
     dots_html = ""
     for i in range(len(QUESTIONS)):
         if i <= idx:
             ck = char_keys[i % len(char_keys)]
             c_info = RESULTS[ck]
             c_src = get_img_src(c_info["img"])
-            dots_html += f"""
-            <div style="width:32px; height:32px; border-radius:50%; background:#ffffff; border:2px solid {c_info['border']}; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:2px; box-shadow:0 2px 5px rgba(0,0,0,0.06);">
-              <img src="{c_src}" style="width:100%; height:100%; object-fit:contain;"/>
-            </div>
-            """
+            dots_html += (
+                f'<div style="width:32px; height:32px; border-radius:50%; background:#ffffff; '
+                f'border:2px solid {c_info["border"]}; overflow:hidden; display:flex; '
+                f'align-items:center; justify-content:center; padding:2px; '
+                f'box-shadow:0 2px 5px rgba(0,0,0,0.06);">'
+                f'<img src="{c_src}" style="width:100%; height:100%; object-fit:contain;"/>'
+                f'</div>'
+            )
         else:
-            dots_html += """
-            <div style="width:32px; height:32px; border-radius:50%; background:#fff0f5; border:2px dashed #f0c2d2;"></div>
-            """
+            dots_html += (
+                '<div style="width:32px; height:32px; border-radius:50%; '
+                'background:#fff0f5; border:2px dashed #f0c2d2;"></div>'
+            )
 
-    st.markdown(f"""
-    <div style="background:#fff7fa; border:2px solid #fde1ea; border-radius:20px; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:22px;">
-      <div style="display:flex; align-items:center; gap:6px;">{dots_html}</div>
-      <div style="font-size:14.5px; color:#5c5049;">
-        <span style="background:#fff0f5; color:#c75c7e; padding:3px 12px; border-radius:999px; border:1px solid #f7cddc; margin-right:8px;">{q['category']}</span>
-        {idx + 1} / {len(QUESTIONS)}
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
+    bar_html = (
+        f'<div style="background:#fff7fa; border:2px solid #fde1ea; border-radius:20px; '
+        f'padding:12px 18px; display:flex; justify-content:space-between; align-items:center; '
+        f'flex-wrap:wrap; gap:10px; margin-bottom:22px;">'
+        f'<div style="display:flex; align-items:center; gap:6px;">{dots_html}</div>'
+        f'<div style="font-size:14.5px; color:#5c5049;">'
+        f'<span style="background:#fff0f5; color:#c75c7e; padding:3px 12px; border-radius:999px; '
+        f'border:1px solid #f7cddc; margin-right:8px;">{q["category"]}</span>'
+        f'{idx + 1} / {len(QUESTIONS)}'
+        f'</div></div>'
+    )
+    st.markdown(bar_html, unsafe_allow_html=True)
 
     st.markdown(f"<div class='rec-title' style='text-align:center; font-size:23px; margin-bottom:22px; width:100%;'>{q['text']}</div>", unsafe_allow_html=True)
 
@@ -107,15 +114,18 @@ elif stage == "result":
 
     col_l, col_r = st.columns([1, 1.8], gap="medium")
     with col_l:
-        st.markdown(f"""
-        <div style="background:{ch['bg']}; border:2.5px solid {ch['border']}; border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">
-          <div class="res-circle"><img src="{src}" alt="{ch['name']}"/></div>
-          <div class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px; text-align:center; width:100%; padding:0;">
-            {st.session_state.nickname}님의 성격유형은<br/>'{ch['short_type']}'({ch['name']})입니다!
-          </div>
-          <div style="font-size:14.5px; color:#5c4b42; text-align:center;">{ch['type']}</div>
-        </div>
-        """, unsafe_allow_html=True)
+        result_card_html = (
+            f'<div style="background:{ch["bg"]}; border:2.5px solid {ch["border"]}; '
+            f'border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">'
+            f'<div class="res-circle"><img src="{src}" alt="{ch["name"]}"/></div>'
+            f'<div class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px; '
+            f'text-align:center; width:100%; padding:0;">'
+            f'{st.session_state.nickname}님의 성격유형은<br/>\'{ch["short_type"]}\'({ch["name"]})입니다!'
+            f'</div>'
+            f'<div style="font-size:14.5px; color:#5c4b42; text-align:center;">{ch["type"]}</div>'
+            f'</div>'
+        )
+        st.markdown(result_card_html, unsafe_allow_html=True)
         if st.button("감정 메모 · 대화 도우미 가기 →", type="primary", use_container_width=True):
             st.switch_page("pages/2_helper.py")
         if st.button("테스트 다시 하기", use_container_width=True):
@@ -125,17 +135,12 @@ elif stage == "result":
     with col_r:
         c1, c2 = st.columns(2)
         with c1:
-            st.markdown(f"""<div class="info-box"><strong>캐릭터 모습으로 보는 기질 특징</strong><p style="margin-top:5px;">{ch['reason']}</p></div>""", unsafe_allow_html=True)
+            st.markdown(f'<div class="info-box"><strong>캐릭터 모습으로 보는 기질 특징</strong><p style="margin-top:5px;">{ch["reason"]}</p></div>', unsafe_allow_html=True)
         with c2:
-            st.markdown(f"""<div class="info-box"><strong>나를 위한 토닥임 한 마디</strong><p style="margin-top:5px;">{ch['tip']}</p></div>""", unsafe_allow_html=True)
+            st.markdown(f'<div class="info-box"><strong>나를 위한 토닥임 한 마디</strong><p style="margin-top:5px;">{ch["tip"]}</p></div>', unsafe_allow_html=True)
 
         highlighted_theory = highlight_terms(ch["theory"], ch["terms"])
-        st.markdown(f"""
-        <div class="info-box">
-          <strong>심리 이론으로 이해하기</strong>
-          <p style="margin-top:6px;">{highlighted_theory}</p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f'<div class="info-box"><strong>심리 이론으로 이해하기</strong><p style="margin-top:6px;">{highlighted_theory}</p></div>', unsafe_allow_html=True)
 
         # 핵심 용어들만 버튼 박스로 → 누르면 설명 표시
         st.markdown("<div style='font-size:13.5px; color:#5c5049; margin-bottom:4px;'>핵심 용어를 눌러 보세요:</div>", unsafe_allow_html=True)
@@ -147,11 +152,7 @@ elif stage == "result":
 
         if st.session_state.selected_term in ch["terms"]:
             t_name = st.session_state.selected_term
-            st.markdown(f"""
-            <div class="term-desc-box">
-              <strong>{t_name}</strong>: {TERM_DATA[t_name]}
-            </div>
-            """, unsafe_allow_html=True)
+            st.markdown(f'<div class="term-desc-box"><strong>{t_name}</strong>: {TERM_DATA[t_name]}</div>', unsafe_allow_html=True)
 
     # 다른 친구들의 성격·기질 (누르면 캐릭터 고유 색깔 박스로 표시)
     st.markdown("<hr style='margin:16px 0 12px; border:none; border-top:1px solid #e6ddd5;'/>", unsafe_allow_html=True)
@@ -168,13 +169,14 @@ elif stage == "result":
         oc = RESULTS[st.session_state.selected_other]
         osrc = get_img_src(oc["img"])
         o_theory = highlight_terms(oc["theory"], oc["terms"])
-        st.markdown(f"""
-        <div style="background:{oc['bg']}; border:2.5px solid {oc['border']}; border-radius:20px; padding:16px 18px; margin-top:10px; display:flex; align-items:center; gap:16px;">
-          <div class="badge-circle" style="width:70px; height:70px;"><img src="{osrc}" alt="{oc['name']}"/></div>
-          <div>
-            <div style="font-size:16.5px; font-weight:bold; margin-bottom:4px;">{oc['name']} · {oc['type']}</div>
-            <div style="font-size:14px; margin-bottom:4px;">{oc['reason']}</div>
-            <div style="font-size:13.5px; color:#524740;">{o_theory}</div>
-          </div>
-        </div>
-        """, unsafe_allow_html=True)
+        other_box_html = (
+            f'<div style="background:{oc["bg"]}; border:2.5px solid {oc["border"]}; border-radius:20px; '
+            f'padding:16px 18px; margin-top:10px; display:flex; align-items:center; gap:16px;">'
+            f'<div class="badge-circle" style="width:70px; height:70px;"><img src="{osrc}" alt="{oc["name"]}"/></div>'
+            f'<div>'
+            f'<div style="font-size:16.5px; font-weight:bold; margin-bottom:4px;">{oc["name"]} · {oc["type"]}</div>'
+            f'<div style="font-size:14px; margin-bottom:4px;">{oc["reason"]}</div>'
+            f'<div style="font-size:13.5px; color:#524740;">{o_theory}</div>'
+            f'</div></div>'
+        )
+        st.markdown(other_box_html, unsafe_allow_html=True)
