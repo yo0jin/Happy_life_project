@@ -96,7 +96,7 @@ with col_l:
     )
     st.markdown(sol_html, unsafe_allow_html=True)
 
-    # 분홍 점선 박스: 나-전달법 타이틀 + 정의 + 예시 문장 + 원클릭 복사 버튼
+    # 분홍 점선 박스: 상황별 예시 문장 + 문장만 복사 버튼 + <TIP> 나-전달법 안내
     clean_quote = quote.strip("“”")
     js_quote = json.dumps(clean_quote, ensure_ascii=False)
     copy_box_html = f"""
@@ -119,26 +119,17 @@ with col_l:
         box-sizing: border-box;
       }}
       .quote-title {{
-        font-size: 15.5px;
+        font-size: 14.5px;
         font-weight: bold;
-        color: #b84b6e;
+        color: #332b26;
         margin-bottom: 6px;
-      }}
-      .quote-def {{
-        font-size: 13.5px;
-        line-height: 1.5;
-        color: #5c5049;
-        word-break: keep-all;
-        margin: 0 0 10px 0;
-        padding-bottom: 10px;
-        border-bottom: 1px dashed #f2c4d4;
       }}
       .quote-text {{
         font-size: 14.5px;
         line-height: 1.55;
         color: #332b26;
         word-break: keep-all;
-        margin: 0 0 12px 0;
+        margin: 0 0 10px 0;
       }}
       .copy-btn {{
         width: 100%;
@@ -156,12 +147,34 @@ with col_l:
       .copy-btn:hover {{
         background: #ffeef4;
       }}
+      .tip-box {{
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px dashed #f2c4d4;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #5c5049;
+        word-break: keep-all;
+      }}
+      .tip-badge {{
+        display: inline-block;
+        background: #ffe3ec;
+        color: #b84b6e;
+        font-weight: bold;
+        font-size: 12px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        margin-right: 4px;
+      }}
     </style>
     <div class="quote-card">
-      <div class="quote-title">나-전달법</div>
-      <p class="quote-def"><strong>정의:</strong> 나-전달법은 상대방을 탓하는 대신 ‘나’의 감정과 바람에 집중해 솔직하게 전하는 대화법.</p>
-      <p class="quote-text"><strong>예시 문장:</strong> “{clean_quote}”</p>
+      <div class="quote-title">기분 안 나쁘게 솔직하게 말하는 예시</div>
+      <p class="quote-text">“{clean_quote}”</p>
       <button class="copy-btn" id="copyBtn" onclick="copyText()">📋 문장 복사하기</button>
+      <div class="tip-box">
+        <span class="tip-badge">&lt;TIP&gt;</span><strong>나-전달법도 활용해 보세요!</strong><br/>
+        나-전달법은 상대방을 탓하는 대신 ‘나’의 감정과 바람에 집중해 솔직하게 전하는 대화법이에요.
+      </div>
     </div>
     <script>
       function copyText() {{
@@ -174,14 +187,14 @@ with col_l:
       }}
     </script>
     """
-    components.html(copy_box_html, height=235)
+    components.html(copy_box_html, height=255)
 
 with col_r:
     st.markdown("<div style='font-weight:bold; margin-top:2px; margin-bottom:8px;'>내 감정 솔직하게 적어 두는 메모장</div>", unsafe_allow_html=True)
     memo_text = st.text_area(
         "메모장",
         value=st.session_state.memo,
-        height=385,
+        height=410,
         placeholder="지금 어떤 일이 있었고, 어떤 마음이 들었는지 편하게 적어 보세요.",
         label_visibility="collapsed",
     )
@@ -198,3 +211,4 @@ with col_r:
     if st.button("← 내 결과 화면 다시 보기", use_container_width=True):
         st.session_state.quiz_stage = "result"
         st.switch_page("pages/1_test.py")
+        
