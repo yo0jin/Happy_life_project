@@ -96,7 +96,7 @@ with col_l:
     )
     st.markdown(sol_html, unsafe_allow_html=True)
 
-    # 분홍 점선 박스: 상황별 예시 문장 + 문장만 복사 버튼 + <TIP> 나-전달법 안내
+    # 분홍 점선 박스: 상황별 예시 문장만 복사 + <TIP> 나-전달법 정의 및 예시 문장
     clean_quote = quote.strip("“”")
     js_quote = json.dumps(clean_quote, ensure_ascii=False)
     copy_box_html = f"""
@@ -152,7 +152,7 @@ with col_l:
         padding-top: 10px;
         border-top: 1px dashed #f2c4d4;
         font-size: 13px;
-        line-height: 1.5;
+        line-height: 1.55;
         color: #5c5049;
         word-break: keep-all;
       }}
@@ -166,6 +166,15 @@ with col_l:
         border-radius: 999px;
         margin-right: 4px;
       }}
+      .tip-example {{
+        margin-top: 6px;
+        background: #ffffff;
+        border: 1px solid #f5d3df;
+        border-radius: 10px;
+        padding: 7px 10px;
+        color: #332b26;
+        font-size: 13px;
+      }}
     </style>
     <div class="quote-card">
       <div class="quote-title">기분 안 나쁘게 솔직하게 말하는 예시</div>
@@ -174,6 +183,9 @@ with col_l:
       <div class="tip-box">
         <span class="tip-badge">&lt;TIP&gt;</span><strong>나-전달법도 활용해 보세요!</strong><br/>
         나-전달법은 상대방을 탓하는 대신 ‘나’의 감정과 바람에 집중해 솔직하게 전하는 대화법이에요.
+        <div class="tip-example">
+          <strong>예시:</strong> “아까 그 일 때문에 내가 마음이 좀 상하고 화가 났어. 서로 오해 쌓이기 전에 내 얘기도 잠깐만 들어 줄 수 있어?”
+        </div>
       </div>
     </div>
     <script>
@@ -187,14 +199,14 @@ with col_l:
       }}
     </script>
     """
-    components.html(copy_box_html, height=255)
+    components.html(copy_box_html, height=315)
 
 with col_r:
     st.markdown("<div style='font-weight:bold; margin-top:2px; margin-bottom:8px;'>내 감정 솔직하게 적어 두는 메모장</div>", unsafe_allow_html=True)
     memo_text = st.text_area(
         "메모장",
         value=st.session_state.memo,
-        height=410,
+        height=465,
         placeholder="지금 어떤 일이 있었고, 어떤 마음이 들었는지 편하게 적어 보세요.",
         label_visibility="collapsed",
     )
@@ -211,4 +223,4 @@ with col_r:
     if st.button("← 내 결과 화면 다시 보기", use_container_width=True):
         st.session_state.quiz_stage = "result"
         st.switch_page("pages/1_test.py")
-        
+    
