@@ -9,9 +9,12 @@ if not st.session_state.winner:
         st.switch_page("pages/1_test.py")
     st.stop()
 
-# 라디오 버튼(화났을 때, 속상할 때 등) 중앙 정렬 CSS
+# 위아래 끝선 맞추기(flex-start) + 라디오 버튼 중앙 정렬 CSS
 st.markdown("""
 <style>
+  [data-testid="stHorizontalBlock"] {
+    align-items: flex-start !important;
+  }
   div[data-testid="stRadio"] > label {
     display: flex !important;
     justify-content: center !important;
@@ -164,11 +167,11 @@ with col_l:
     components.html(copy_box_html, height=165)
 
 with col_r:
-    st.markdown("**내 감정 솔직하게 적어 두는 메모장**")
+    st.markdown("<div style='font-weight:bold; margin-top:2px; margin-bottom:8px;'>내 감정 솔직하게 적어 두는 메모장</div>", unsafe_allow_html=True)
     memo_text = st.text_area(
         "메모장",
         value=st.session_state.memo,
-        height=360,
+        height=315,
         placeholder="지금 어떤 일이 있었고, 어떤 마음이 들었는지 편하게 적어 보세요.",
         label_visibility="collapsed",
     )
