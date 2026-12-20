@@ -168,7 +168,7 @@ with col_r:
     memo_text = st.text_area(
         "메모장",
         value=st.session_state.memo,
-        height=240,
+        height=360,
         placeholder="지금 어떤 일이 있었고, 어떤 마음이 들었는지 편하게 적어 보세요.",
         label_visibility="collapsed",
     )
