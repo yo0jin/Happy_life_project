@@ -27,7 +27,7 @@ pg = st.navigation(
     [
         st.Page("pages/1_test.py", title="1. 내 마음 심리 테스트", icon="💗"),
         st.Page("pages/2_helper.py", title="2. 감정 메모 · 대화 도우미", icon="💌"),
-        st.Page("pages/3_about.py", title="3. 교수님 설명 · 과제 안내", icon="📘"),
+        st.Page("pages/3_about.py", title="3. 과제 기획 및 이론 안내", icon="📘"),
     ],
     position="sidebar",
 )
