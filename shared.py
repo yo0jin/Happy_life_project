@@ -12,15 +12,6 @@ def get_img_src(filename: str) -> str:
         return f"data:image/png;base64,{data}"
     return ""
 
-def render_top_nav():
-    """모바일에서도 항상 보이는 상단 이동 메뉴바"""
-    c1, c2 = st.columns(2)
-    with c1:
-        st.page_link("pages/1_test.py", label="1. 내 마음 심리 테스트", icon="💗", use_container_width=True)
-    with c2:
-        st.page_link("pages/2_helper.py", label="2. 감정 메모 · 대화 도우미", icon="💌", use_container_width=True)
-    st.markdown("<hr style='margin:6px 0 14px; border:none; border-top:1px dashed #e6d5dc;'/>", unsafe_allow_html=True)
-
 def inject_styles():
     st.markdown("""
     <style>
@@ -39,7 +30,7 @@ def inject_styles():
         font-display: swap;
       }
 
-      /* 본문 폰트 적용 (아이콘 폰트는 건드리지 않음) */
+      /* 본문 폰트 적용 (아이콘 폰트는 유지) */
       html, body, .stApp, p, label, textarea, input, button, li {
         font-family: 'NanumSquareRound', -apple-system, BlinkMacSystemFont, sans-serif !important;
       }
@@ -53,7 +44,7 @@ def inject_styles():
         color: #332b26;
       }
 
-      /* PC 화면: 위·아래·좌·우 정중앙 정렬 */
+      /* 노트북 화면에서 잘리지 않는 중앙 정렬 비율 */
       .block-container {
         max-width: 1020px !important;
         min-height: 92vh !important;
@@ -70,21 +61,21 @@ def inject_styles():
         justify-content: center !important;
       }
 
-      /* 모바일 화면: 상단 메뉴 보이게 유지 & 여백 최적화 */
+      /* 모바일 여백 조정 */
       @media (max-width: 768px) {
-        [data-testid="stTopNav"],
-        [data-testid="stHeader"] {
-          display: flex !important;
-          visibility: visible !important;
-        }
         .block-container {
           min-height: auto !important;
           justify-content: flex-start !important;
-          padding-top: 3.5rem !important;
+          padding-top: 3rem !important;
           padding-left: 1rem !important;
           padding-right: 1rem !important;
           padding-bottom: 2rem !important;
         }
+      }
+
+      /* 사이드바 배경도 파스텔 톤으로 통일 */
+      [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #eef6ff 0%, #fffaf2 100%) !important;
       }
 
       .stApp {
