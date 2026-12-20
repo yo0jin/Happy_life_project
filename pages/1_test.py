@@ -104,12 +104,12 @@ elif stage == "quiz":
             st.rerun()
 
 elif stage == "result":
-    # 결과 화면만 위쪽 여백을 살짝 줄여 아래 핵심 용어 박스가 잘리지 않게 조정
+    # 표시하신 빨간 영역처럼 위쪽 적당한 여백 + 아래 핵심 용어 박스까지 여유 있게 보이도록 조정
     st.markdown("""
     <style>
       .block-container {
-        padding-top: 1.5rem !important;
-        padding-bottom: 2.5rem !important;
+        padding-top: 4.5rem !important;
+        padding-bottom: 3rem !important;
         justify-content: flex-start !important;
       }
     </style>
