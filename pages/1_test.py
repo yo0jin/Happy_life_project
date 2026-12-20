@@ -5,6 +5,8 @@ if "selected_term" not in st.session_state:
     st.session_state.selected_term = None
 if "selected_other" not in st.session_state:
     st.session_state.selected_other = None
+if "selected_other_term" not in st.session_state:
+    st.session_state.selected_other_term = None
 
 # 핵심 용어를 본문 안에서 형광펜+굵게 강조해 주는 함수
 def highlight_terms(text: str, terms: list[str]) -> str:
@@ -12,7 +14,7 @@ def highlight_terms(text: str, terms: list[str]) -> str:
     for t in terms:
         highlighted = highlighted.replace(
             t,
-            f"<span style='background:#fff3b8; border:1px solid #f2d98a; border-radius:6px; padding:1px 6px; font-weight:bold; color:#332b26;'>{t}</span>"
+            f"<span style='background:#fff3b8; border:1px solid #f2d98a; border-radius:6px; padding:1px 6px; font-weight:bold; color:#332b26; white-space:nowrap;'>{t}</span>"
         )
     return highlighted
 
@@ -42,6 +44,7 @@ if stage == "start":
                 st.session_state.scores = {k: 0 for k in RESULTS}
                 st.session_state.selected_term = None
                 st.session_state.selected_other = None
+                st.session_state.selected_other_term = None
                 st.session_state.quiz_stage = "quiz"
                 st.rerun()
 
@@ -67,7 +70,6 @@ elif stage == "quiz":
     idx = st.session_state.q_idx
     q = QUESTIONS[idx]
 
-    # 10개 진행 별: 지나간/현재 문항은 노란색 별, 남은 문항은 빈 별 (들여쓰기 없는 한 줄 HTML)
     stars_html = ""
     for i in range(len(QUESTIONS)):
         if i <= idx:
@@ -90,7 +92,6 @@ elif stage == "quiz":
 
     st.markdown(f"<div class='rec-title' style='text-align:center; font-size:23px; margin-bottom:22px; width:100%;'>{q['text']}</div>", unsafe_allow_html=True)
 
-    # 선택지를 1, 2, 3 세로 배열로 배치 (글씨 잘림 없이 전체 표시)
     for opt_i, (opt_text, opt_scores) in enumerate(q["options"], start=1):
         if st.button(f"{opt_i}. {opt_text}", key=f"q{idx}_{opt_i}", use_container_width=True):
             for char_k, pts in opt_scores.items():
@@ -112,7 +113,7 @@ elif stage == "result":
     with col_l:
         result_card_html = (
             f'<div style="background:{ch["bg"]}; border:2.5px solid {ch["border"]}; '
-            f'border-radius:22px; padding:18px 14px; text-align:center; margin-bottom:10px;">'
+            f'border-radius:22px; padding:22px 14px; text-align:center; margin-bottom:10px;">'
             f'<div class="res-circle"><img src="{src}" alt="{ch["name"]}" style="{res_style}"/></div>'
             f'<div class="rec-title" style="font-size:19px; line-height:1.45; margin-bottom:6px; '
             f'text-align:center; width:100%; padding:0;">'
@@ -129,14 +130,23 @@ elif stage == "result":
             st.rerun()
 
     with col_r:
-        c1, c2 = st.columns(2)
-        with c1:
-            st.markdown(f'<div class="info-box"><strong>캐릭터 모습으로 보는 기질 특징</strong><p style="margin-top:5px;">{ch["reason"]}</p></div>', unsafe_allow_html=True)
-        with c2:
-            st.markdown(f'<div class="info-box"><strong>나를 위한 토닥임 한 마디</strong><p style="margin-top:5px;">{ch["tip"]}</p></div>', unsafe_allow_html=True)
+        # 두 박스의 높이가 똑같이 맞춰지도록 flex 레이아웃 사용
+        top_boxes_html = (
+            f'<div style="display:flex; gap:12px; align-items:stretch; margin-bottom:12px;">'
+            f'<div class="info-box" style="flex:1; margin-bottom:0; display:flex; flex-direction:column;">'
+            f'<strong>캐릭터 모습으로 보는 기질 특징</strong>'
+            f'<p style="margin-top:6px; margin-bottom:0;">{ch["reason"]}</p>'
+            f'</div>'
+            f'<div class="info-box" style="flex:1; margin-bottom:0; display:flex; flex-direction:column;">'
+            f'<strong>나를 위한 토닥임 한 마디</strong>'
+            f'<p style="margin-top:6px; margin-bottom:0;">{ch["tip"]}</p>'
+            f'</div>'
+            f'</div>'
+        )
+        st.markdown(top_boxes_html, unsafe_allow_html=True)
 
         highlighted_theory = highlight_terms(ch["theory"], ch["terms"])
-        st.markdown(f'<div class="info-box"><strong>심리 이론으로 이해하기</strong><p style="margin-top:6px;">{highlighted_theory}</p></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="info-box"><strong>심리 이론으로 이해하기</strong><p style="margin-top:6px; margin-bottom:0;">{highlighted_theory}</p></div>', unsafe_allow_html=True)
 
         # 핵심 용어들만 버튼 박스로 → 누르면 설명 표시
         st.markdown("<div style='font-size:13.5px; color:#5c5049; margin-bottom:4px;'>핵심 용어를 눌러 보세요:</div>", unsafe_allow_html=True)
@@ -150,7 +160,7 @@ elif stage == "result":
             t_name = st.session_state.selected_term
             st.markdown(f'<div class="term-desc-box"><strong>{t_name}</strong>: {TERM_DATA[t_name]}</div>', unsafe_allow_html=True)
 
-    # 다른 친구들의 성격·기질 (누르면 캐릭터 고유 색깔 박스로 표시)
+    # 다른 친구들의 성격·기질 (누르면 캐릭터 고유 색깔 박스 + 용어 한 줄 정의 버튼 표시)
     st.markdown("<hr style='margin:16px 0 12px; border:none; border-top:1px solid #e6ddd5;'/>", unsafe_allow_html=True)
     st.markdown("<div style='font-size:14.5px; margin-bottom:8px;'>다른 친구들의 성격·기질도 눌러서 확인해 보세요</div>", unsafe_allow_html=True)
     others = [k for k in RESULTS if k != winner_key]
@@ -159,7 +169,12 @@ elif stage == "result":
         oc = RESULTS[k]
         with c:
             if st.button(f"{oc['name']} ({oc['short_type']})", key=f"other_{k}", use_container_width=True):
-                st.session_state.selected_other = None if st.session_state.selected_other == k else k
+                if st.session_state.selected_other == k:
+                    st.session_state.selected_other = None
+                    st.session_state.selected_other_term = None
+                else:
+                    st.session_state.selected_other = k
+                    st.session_state.selected_other_term = None
 
     if st.session_state.selected_other and st.session_state.selected_other != winner_key:
         oc_key = st.session_state.selected_other
@@ -178,3 +193,15 @@ elif stage == "result":
             f'</div></div>'
         )
         st.markdown(other_box_html, unsafe_allow_html=True)
+
+        # 다른 친구들 박스 안의 핵심 용어도 눌러서 한 줄 정의 보기
+        st.markdown("<div style='font-size:13px; color:#5c5049; margin:8px 0 4px;'>핵심 용어를 눌러 한 줄 설명을 확인하세요:</div>", unsafe_allow_html=True)
+        otcols = st.columns(len(oc["terms"]))
+        for tc, term in zip(otcols, oc["terms"]):
+            with tc:
+                if st.button(f"📌 {term}", key=f"other_term_{oc_key}_{term}", use_container_width=True):
+                    st.session_state.selected_other_term = None if st.session_state.selected_other_term == term else term
+
+        if st.session_state.selected_other_term in oc["terms"]:
+            ot_name = st.session_state.selected_other_term
+            st.markdown(f'<div class="term-desc-box"><strong>{ot_name}</strong>: {TERM_DATA[ot_name]}</div>', unsafe_allow_html=True)
