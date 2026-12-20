@@ -44,15 +44,11 @@ def inject_styles():
         color: #332b26;
       }
 
-      /* 노트북 화면에서 잘리지 않는 중앙 정렬 비율 */
+      /* 위쪽 잘림 없이 노트북에서 딱 알맞게 보이도록 여백 조정 */
       .block-container {
         max-width: 1020px !important;
-        min-height: 92vh !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        padding-top: 2rem !important;
-        padding-bottom: 2rem !important;
+        padding-top: 6rem !important;
+        padding-bottom: 3rem !important;
         margin: 0 auto !important;
       }
 
@@ -64,9 +60,7 @@ def inject_styles():
       /* 모바일 여백 조정 */
       @media (max-width: 768px) {
         .block-container {
-          min-height: auto !important;
-          justify-content: flex-start !important;
-          padding-top: 3rem !important;
+          padding-top: 3.5rem !important;
           padding-left: 1rem !important;
           padding-right: 1rem !important;
           padding-bottom: 2rem !important;
