@@ -104,6 +104,17 @@ elif stage == "quiz":
             st.rerun()
 
 elif stage == "result":
+    # 결과 화면만 위쪽 여백을 살짝 줄여 아래 핵심 용어 박스가 잘리지 않게 조정
+    st.markdown("""
+    <style>
+      .block-container {
+        padding-top: 1.5rem !important;
+        padding-bottom: 2.5rem !important;
+        justify-content: flex-start !important;
+      }
+    </style>
+    """, unsafe_allow_html=True)
+
     winner_key = st.session_state.winner
     ch = RESULTS[winner_key]
     src = get_img_src(ch["img"])
@@ -130,7 +141,6 @@ elif stage == "result":
             st.rerun()
 
     with col_r:
-        # 두 박스의 높이가 똑같이 맞춰지도록 flex 레이아웃 사용
         top_boxes_html = (
             f'<div style="display:flex; gap:12px; align-items:stretch; margin-bottom:12px;">'
             f'<div class="info-box" style="flex:1; margin-bottom:0; display:flex; flex-direction:column;">'
@@ -148,7 +158,6 @@ elif stage == "result":
         highlighted_theory = highlight_terms(ch["theory"], ch["terms"])
         st.markdown(f'<div class="info-box"><strong>심리 이론으로 이해하기</strong><p style="margin-top:6px; margin-bottom:0;">{highlighted_theory}</p></div>', unsafe_allow_html=True)
 
-        # 핵심 용어들만 버튼 박스로 → 누르면 설명 표시
         st.markdown("<div style='font-size:13.5px; color:#5c5049; margin-bottom:4px;'>핵심 용어를 눌러 보세요:</div>", unsafe_allow_html=True)
         tcols = st.columns(len(ch["terms"]))
         for tc, term in zip(tcols, ch["terms"]):
@@ -160,7 +169,6 @@ elif stage == "result":
             t_name = st.session_state.selected_term
             st.markdown(f'<div class="term-desc-box"><strong>{t_name}</strong>: {TERM_DATA[t_name]}</div>', unsafe_allow_html=True)
 
-    # 다른 친구들의 성격·기질 (누르면 캐릭터 고유 색깔 박스 + 용어 한 줄 정의 버튼 표시)
     st.markdown("<hr style='margin:16px 0 12px; border:none; border-top:1px solid #e6ddd5;'/>", unsafe_allow_html=True)
     st.markdown("<div style='font-size:14.5px; margin-bottom:8px;'>다른 친구들의 성격·기질도 눌러서 확인해 보세요</div>", unsafe_allow_html=True)
     others = [k for k in RESULTS if k != winner_key]
@@ -194,7 +202,6 @@ elif stage == "result":
         )
         st.markdown(other_box_html, unsafe_allow_html=True)
 
-        # 다른 친구들 박스 안의 핵심 용어도 눌러서 한 줄 정의 보기
         st.markdown("<div style='font-size:13px; color:#5c5049; margin:8px 0 4px;'>핵심 용어를 눌러 한 줄 설명을 확인하세요:</div>", unsafe_allow_html=True)
         otcols = st.columns(len(oc["terms"]))
         for tc, term in zip(otcols, oc["terms"]):
